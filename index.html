@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>OX Ultimate</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         GALAXY BACKGROUND
+    ====================================================== -->
+
+    <div id="stars"></div>
+
+
+    <!-- =====================================================
+         MENU SCREEN
+    ====================================================== -->
+
+    <section id="menu-screen">
+
+        <div class="menu-container">
+
+            <h1 class="game-logo">
+                🌌 OX Ultimate
+            </h1>
+
+            <p class="menu-subtitle">
+                A little game among the stars ✨
+            </p>
+
+            <p class="menu-signature">
+                Crafted with curiosity ✨<br>
+                <strong>— Shaikh Safa —</strong>
+            </p>
+
+            <div class="menu-buttons">
+
+                <button id="friendModeBtn" class="menu-btn">
+                    👥 Play with Friend
+                </button>
+
+                <button id="computerModeBtn" class="menu-btn">
+                    🤖 Play with Computer
+                </button>
+
+                <button id="settingsBtn" class="menu-btn">
+                    ⚙️ Settings
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         GAME SCREEN
+    ====================================================== -->
+
+    <section id="game-screen" class="hidden">
+
+        <div class="game-container">
+
+            <!-- SCOREBOARD -->
+
+            <div class="scoreboard">
+
+                <div class="score-card">
+
+                    <h2>❌</h2>
+
+                    <p id="xScore">0</p>
+
+                    <span>Player X</span>
+
+                </div>
+
+
+                <div class="score-card">
+
+                    <h2>🤝</h2>
+
+                    <p id="drawScore">0</p>
+
+                    <span>Draws</span>
+
+                </div>
+
+
+                <div class="score-card">
+
+                    <h2>⭕</h2>
+
+                    <p id="oScore">0</p>
+
+                    <span>Player O</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <h2 id="status">
+                Player X's Turn
+            </h2>
+
+
+            <!-- =================================================
+                 BOARD
+
+                 EXACTLY 9 CELLS
+                 INDEX: 0 - 8
+            ================================================== -->
+
+            <div class="board">
+
+                <button class="cell"
+                        data-index="0"
+                        aria-label="Cell 1">
+                </button>
+
+                <button class="cell"
+                        data-index="1"
+                        aria-label="Cell 2">
+                </button>
+
+                <button class="cell"
+                        data-index="2"
+                        aria-label="Cell 3">
+                </button>
+
+
+                <button class="cell"
+                        data-index="3"
+                        aria-label="Cell 4">
+                </button>
+
+                <button class="cell"
+                        data-index="4"
+                        aria-label="Cell 5">
+                </button>
+
+                <button class="cell"
+                        data-index="5"
+                        aria-label="Cell 6">
+                </button>
+
+
+                <button class="cell"
+                        data-index="6"
+                        aria-label="Cell 7">
+                </button>
+
+                <button class="cell"
+                        data-index="7"
+                        aria-label="Cell 8">
+                </button>
+
+                <button class="cell"
+                        data-index="8"
+                        aria-label="Cell 9">
+                </button>
+
+            </div>
+
+
+            <!-- GAME BUTTONS -->
+
+            <div class="game-buttons">
+
+                <button id="restartBtn">
+                    🔄 Restart Match
+                </button>
+
+                <button id="backToMenuGameBtn"
+                        class="back-btn">
+                    ← Back to Menu
+                </button>
+
+            </div>
+
+
+            <!-- CREATOR -->
+
+            <div class="creator-signature">
+
+                Crafted with curiosity ✨<br>
+
+                <span>
+                    — Shaikh Safa —
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SETTINGS
+    ====================================================== -->
+
+    <section id="settingsScreen" class="hidden">
+
+        <div class="settings-box">
+
+            <h1>⚙️ Settings</h1>
+
+            <p class="settings-subtitle">
+                Customize your OX Ultimate experience ✨
+            </p>
+
+
+            <!-- SOUND -->
+
+            <div class="settings-option">
+
+                <div class="settings-info">
+
+                    <strong>
+                        🔊 Sound Effects
+                    </strong>
+
+                    <span>
+                        Game sounds and celebrations
+                    </span>
+
+                </div>
+
+                <button id="soundToggle"
+                        class="settings-toggle">
+
+                    ON
+
+                </button>
+
+            </div>
+
+
+            <!-- VISUAL EFFECTS -->
+
+            <div class="settings-option">
+
+                <div class="settings-info">
+
+                    <strong>
+                        ✨ Visual Effects
+                    </strong>
+
+                    <span>
+                        Galaxy celebrations and animations
+                    </span>
+
+                </div>
+
+                <button id="effectsToggle"
+                        class="settings-toggle">
+
+                    ON
+
+                </button>
+
+            </div>
+
+
+            <button id="backToMenuBtn"
+                    class="back-btn">
+
+                ← Back to Menu
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SOUNDS
+    ====================================================== -->
+
+    <audio id="clickSound"
+           src="sounds/click.wav"
+           preload="auto">
+    </audio>
+
+    <audio id="winSound"
+           src="sounds/win.wav"
+           preload="auto">
+    </audio>
+
+    <audio id="drawSound"
+           src="sounds/draw.wav"
+           preload="auto">
+    </audio>
+
+    <audio id="restartSound"
+           src="sounds/restart.wav"
+           preload="auto">
+    </audio>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
