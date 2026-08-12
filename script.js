@@ -1,121 +1,64 @@
-// ============================================================
-// OX ULTIMATE
-// CLEAN JAVASCRIPT BUILD
-// ============================================================
+/* =========================================================
+   OX ULTIMATE
+   CLEAN FINAL JAVASCRIPT
+   9TH CELL FIX
+   ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // ========================================================
-    // ELEMENTS
-    // ========================================================
+    /* =====================================================
+       ELEMENTS
+    ===================================================== */
 
-    const menuScreen =
-        document.getElementById("menu-screen");
+    const menuScreen = document.getElementById("menu-screen");
+    const gameScreen = document.getElementById("game-screen");
+    const settingsScreen = document.getElementById("settingsScreen");
 
-    const gameScreen =
-        document.getElementById("game-screen");
+    const friendModeBtn = document.getElementById("friendModeBtn");
+    const computerModeBtn = document.getElementById("computerModeBtn");
+    const settingsBtn = document.getElementById("settingsBtn");
 
-    const settingsScreen =
-        document.getElementById("settingsScreen");
+    const backToMenuBtn = document.getElementById("backToMenuBtn");
+    const backToMenuGameBtn = document.getElementById("backToMenuGameBtn");
 
+    const restartBtn = document.getElementById("restartBtn");
 
-    const friendModeBtn =
-        document.getElementById("friendModeBtn");
+    const cells = document.querySelectorAll(".cell");
+    const boardElement = document.querySelector(".board");
 
-    const computerModeBtn =
-        document.getElementById("computerModeBtn");
+    const statusText = document.getElementById("status");
 
-    const settingsBtn =
-        document.getElementById("settingsBtn");
+    const xScoreText = document.getElementById("xScore");
+    const oScoreText = document.getElementById("oScore");
+    const drawScoreText = document.getElementById("drawScore");
 
-    const backToMenuBtn =
-        document.getElementById("backToMenuBtn");
+    /* =====================================================
+       SOUNDS
+    ===================================================== */
 
-    const backToMenuGameBtn =
-        document.getElementById("backToMenuGameBtn");
+    const clickSound = document.getElementById("clickSound");
+    const winSound = document.getElementById("winSound");
+    const drawSound = document.getElementById("drawSound");
+    const restartSound = document.getElementById("restartSound");
 
-    const restartBtn =
-        document.getElementById("restartBtn");
+    /* =====================================================
+       SETTINGS
+    ===================================================== */
 
+    const soundToggle = document.getElementById("soundToggle");
+    const effectsToggle = document.getElementById("effectsToggle");
 
-    const soundToggle =
-        document.getElementById("soundToggle");
+    let soundEnabled =
+        localStorage.getItem("xoSoundEnabled") !== "false";
 
-    const effectsToggle =
-        document.getElementById("effectsToggle");
+    let effectsEnabled =
+        localStorage.getItem("xoEffectsEnabled") !== "false";
 
+    /* =====================================================
+       GAME STATE
+    ===================================================== */
 
-    const statusText =
-        document.getElementById("status");
-
-
-    const cells =
-        document.querySelectorAll(".cell");
-
-
-    const xScoreText =
-        document.getElementById("xScore");
-
-    const oScoreText =
-        document.getElementById("oScore");
-
-    const drawScoreText =
-        document.getElementById("drawScore");
-
-
-    // ========================================================
-    // SOUNDS
-    // ========================================================
-
-    const clickSound =
-        document.getElementById("clickSound");
-
-    const winSound =
-        document.getElementById("winSound");
-
-    const drawSound =
-        document.getElementById("drawSound");
-
-    const restartSound =
-        document.getElementById("restartSound");
-
-
-    // ========================================================
-    // SAFETY CHECK
-    // ========================================================
-
-    if (cells.length !== 9) {
-
-        console.error(
-            "OX Ultimate requires exactly 9 cells."
-        );
-
-        return;
-    }
-
-
-    // ========================================================
-    // GAME STATE
-    // ========================================================
-
-    // IMPORTANT:
-    // EXACTLY 9 positions.
-    //
-    // 0 1 2
-    // 3 4 5
-    // 6 7 8
-
-    let board = [
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        ""
-    ];
-
+    let board = ["", "", "", "", "", "", "", "", ""];
 
     let currentPlayer = "X";
 
@@ -123,287 +66,249 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let gameMode = "friend";
 
-
     let xScore = 0;
-
     let oScore = 0;
-
     let drawScore = 0;
 
-
-    // ========================================================
-    // SETTINGS
-    // ========================================================
-
-    let soundEnabled =
-        localStorage.getItem(
-            "oxSoundEnabled"
-        ) !== "false";
-
-
-    let effectsEnabled =
-        localStorage.getItem(
-            "oxEffectsEnabled"
-        ) !== "false";
-
-
-    // ========================================================
-    // WINNING COMBINATIONS
-    // ========================================================
+    /* =====================================================
+       WINNING COMBINATIONS
+    ===================================================== */
 
     const winningCombinations = [
-
         [0, 1, 2],
-
         [3, 4, 5],
-
         [6, 7, 8],
 
         [0, 3, 6],
-
         [1, 4, 7],
-
         [2, 5, 8],
 
         [0, 4, 8],
-
         [2, 4, 6]
-
     ];
 
-
-    // ========================================================
-    // SCREEN MANAGEMENT
-    // ========================================================
+    /* =====================================================
+       SCREEN MANAGEMENT
+    ===================================================== */
 
     function showScreen(screen) {
 
-        menuScreen.classList.add("hidden");
-
-        gameScreen.classList.add("hidden");
-
-        settingsScreen.classList.add("hidden");
-
-
-        screen.classList.remove("hidden");
-    }
-
-
-    // ========================================================
-    // SOUND
-    // ========================================================
-
-    function playSound(sound) {
-
-        if (
-            !soundEnabled ||
-            !sound
-        ) {
-            return;
+        if (menuScreen) {
+            menuScreen.style.display = "none";
         }
 
+        if (gameScreen) {
+            gameScreen.style.display = "none";
+        }
 
-        sound.currentTime = 0;
+        if (settingsScreen) {
+            settingsScreen.style.display = "none";
+        }
 
+        if (screen) {
+            screen.style.display = "flex";
+        }
 
-        sound.play().catch(() => {
-            // Audio can be blocked by browser.
+        window.scrollTo({
+            top: 0,
+            behavior: "instant"
         });
     }
 
+    /* =====================================================
+       SOUND
+    ===================================================== */
 
-    // ========================================================
-    // SETTINGS DISPLAY
-    // ========================================================
+    function playSound(sound) {
+
+        if (!soundEnabled || !sound) {
+            return;
+        }
+
+        sound.currentTime = 0;
+
+        sound.play().catch(() => {});
+    }
+
+    /* =====================================================
+       SETTINGS DISPLAY
+    ===================================================== */
 
     function updateSettingsButtons() {
 
-        soundToggle.textContent =
-            soundEnabled
-                ? "ON"
-                : "OFF";
+        if (soundToggle) {
 
+            soundToggle.textContent =
+                soundEnabled ? "ON" : "OFF";
 
-        effectsToggle.textContent =
-            effectsEnabled
-                ? "ON"
-                : "OFF";
+            soundToggle.classList.toggle(
+                "off",
+                !soundEnabled
+            );
+        }
 
+        if (effectsToggle) {
 
-        soundToggle.classList.toggle(
-            "off",
-            !soundEnabled
-        );
+            effectsToggle.textContent =
+                effectsEnabled ? "ON" : "OFF";
 
-
-        effectsToggle.classList.toggle(
-            "off",
-            !effectsEnabled
-        );
+            effectsToggle.classList.toggle(
+                "off",
+                !effectsEnabled
+            );
+        }
     }
 
+    /* =====================================================
+       FRIEND MODE
+    ===================================================== */
 
-    // ========================================================
-    // SETTINGS EVENTS
-    // ========================================================
+    if (friendModeBtn) {
 
-    soundToggle.addEventListener(
-        "click",
-        () => {
-
-            soundEnabled =
-                !soundEnabled;
-
-
-            localStorage.setItem(
-                "oxSoundEnabled",
-                soundEnabled
-            );
-
-
-            updateSettingsButtons();
-        }
-    );
-
-
-    effectsToggle.addEventListener(
-        "click",
-        () => {
-
-            effectsEnabled =
-                !effectsEnabled;
-
-
-            localStorage.setItem(
-                "oxEffectsEnabled",
-                effectsEnabled
-            );
-
-
-            updateSettingsButtons();
-        }
-    );
-
-
-    // ========================================================
-    // MENU — FRIEND
-    // ========================================================
-
-    friendModeBtn.addEventListener(
-        "click",
-        () => {
+        friendModeBtn.addEventListener("click", () => {
 
             gameMode = "friend";
 
-            showScreen(gameScreen);
-
             resetBoard();
 
-            scrollGamePage();
-        }
-    );
+            showScreen(gameScreen);
+        });
+    }
 
+    /* =====================================================
+       COMPUTER MODE
+    ===================================================== */
 
-    // ========================================================
-    // MENU — COMPUTER
-    // ========================================================
+    if (computerModeBtn) {
 
-    computerModeBtn.addEventListener(
-        "click",
-        () => {
+        computerModeBtn.addEventListener("click", () => {
 
             gameMode = "computer";
 
-            showScreen(gameScreen);
-
             resetBoard();
 
-            scrollGamePage();
-        }
-    );
+            showScreen(gameScreen);
+        });
+    }
 
+    /* =====================================================
+       SETTINGS
+    ===================================================== */
 
-    // ========================================================
-    // SETTINGS
-    // ========================================================
+    if (settingsBtn) {
 
-    settingsBtn.addEventListener(
-        "click",
-        () => {
+        settingsBtn.addEventListener("click", () => {
 
             updateSettingsButtons();
 
             showScreen(settingsScreen);
-        }
-    );
-
-
-    // ========================================================
-    // BACK TO MENU
-    // ========================================================
-
-    backToMenuBtn.addEventListener(
-        "click",
-        () => {
-
-            showScreen(menuScreen);
-        }
-    );
-
-
-    backToMenuGameBtn.addEventListener(
-        "click",
-        () => {
-
-            showScreen(menuScreen);
-        }
-    );
-
-
-    // ========================================================
-    // GAME PAGE SCROLL
-    // ========================================================
-
-    function scrollGamePage() {
-
-        setTimeout(() => {
-
-            window.scrollTo({
-                top: 130,
-                behavior: "smooth"
-            });
-
-        }, 120);
+        });
     }
 
+    /* =====================================================
+       BACK TO MENU — SETTINGS
+    ===================================================== */
 
-    // ========================================================
-    // CELL EVENTS
-    // ========================================================
+    if (backToMenuBtn) {
 
-    cells.forEach(
-        (cell) => {
+        backToMenuBtn.addEventListener("click", () => {
 
-            cell.addEventListener(
-                "click",
-                () => {
+            showScreen(menuScreen);
+        });
+    }
 
-                    const index =
-                        Number(
-                            cell.dataset.index
-                        );
+    /* =====================================================
+       BACK TO MENU — GAME
+    ===================================================== */
 
+    if (backToMenuGameBtn) {
 
-                    handleCellClick(index);
-                }
+        backToMenuGameBtn.addEventListener("click", () => {
+
+            showScreen(menuScreen);
+        });
+    }
+
+    /* =====================================================
+       SOUND TOGGLE
+    ===================================================== */
+
+    if (soundToggle) {
+
+        soundToggle.addEventListener("click", () => {
+
+            soundEnabled = !soundEnabled;
+
+            localStorage.setItem(
+                "xoSoundEnabled",
+                soundEnabled
             );
-        }
-    );
 
+            updateSettingsButtons();
+        });
+    }
 
-    // ========================================================
-    // HANDLE CELL CLICK
-    // ========================================================
+    /* =====================================================
+       EFFECTS TOGGLE
+    ===================================================== */
+
+    if (effectsToggle) {
+
+        effectsToggle.addEventListener("click", () => {
+
+            effectsEnabled = !effectsEnabled;
+
+            localStorage.setItem(
+                "xoEffectsEnabled",
+                effectsEnabled
+            );
+
+            updateSettingsButtons();
+        });
+    }
+
+    /* =====================================================
+       🔥 BOARD CLICK SYSTEM
+       
+       IMPORTANT:
+       The clicked cell's DATA-INDEX is used.
+       This removes dependence on DOM order.
+    ===================================================== */
+
+    if (boardElement) {
+
+        boardElement.addEventListener("click", (event) => {
+
+            const clickedCell =
+                event.target.closest(".cell");
+
+            if (!clickedCell) {
+                return;
+            }
+
+            const index =
+                Number(clickedCell.dataset.index);
+
+            if (
+                !Number.isInteger(index) ||
+                index < 0 ||
+                index > 8
+            ) {
+                console.error(
+                    "Invalid board cell:",
+                    clickedCell
+                );
+
+                return;
+            }
+
+            handleCellClick(index);
+        });
+    }
+
+    /* =====================================================
+       HANDLE CELL CLICK
+    ===================================================== */
 
     function handleCellClick(index) {
 
@@ -411,24 +316,9 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-
-        if (
-            index < 0 ||
-            index > 8
-        ) {
+        if (board[index] !== "") {
             return;
         }
-
-
-        if (
-            board[index] !== ""
-        ) {
-            return;
-        }
-
-
-        // In computer mode,
-        // human controls X.
 
         if (
             gameMode === "computer" &&
@@ -437,16 +327,9 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        makeMove(index, currentPlayer);
 
-        makeMove(
-            index,
-            currentPlayer
-        );
-
-
-        const result =
-            checkGameResult();
-
+        const result = checkGameResult();
 
         if (result) {
 
@@ -455,11 +338,9 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-
         switchPlayer();
 
-
-        // Computer turn
+        /* Computer turn */
 
         if (
             gameMode === "computer" &&
@@ -467,72 +348,64 @@ document.addEventListener("DOMContentLoaded", () => {
             !gameOver
         ) {
 
-            setTimeout(
-                computerMove,
-                400
-            );
+            setTimeout(() => {
+
+                computerMove();
+
+            }, 350);
         }
     }
 
+    /* =====================================================
+       MAKE MOVE
+    ===================================================== */
 
-    // ========================================================
-    // MAKE MOVE
-    // ========================================================
+    function makeMove(index, player) {
 
-    function makeMove(
-        index,
-        player
-    ) {
-
-        if (
-            index < 0 ||
-            index > 8
-        ) {
+        if (board[index] !== "") {
             return false;
         }
-
-
-        if (
-            board[index] !== ""
-        ) {
-            return false;
-        }
-
-
-        // Put X/O into the actual
-        // board array.
 
         board[index] = player;
 
+        /*
+           Find the cell by DATA-INDEX.
+           This is the important fix.
+        */
 
-        // Put X/O into the actual
-        // HTML cell.
+        const cell =
+            document.querySelector(
+                `.cell[data-index="${index}"]`
+            );
 
-        cells[index].textContent =
-            player;
+        if (!cell) {
 
+            console.error(
+                `Cell with data-index="${index}" was not found.`
+            );
 
-        cells[index].classList.remove(
+            return false;
+        }
+
+        cell.textContent = player;
+
+        cell.classList.remove(
             "x",
             "o"
         );
 
-
-        cells[index].classList.add(
+        cell.classList.add(
             player.toLowerCase()
         );
 
-
         playSound(clickSound);
-
 
         return true;
     }
 
-
-    // ========================================================
-    // SWITCH PLAYER
-    // ========================================================
+    /* =====================================================
+       SWITCH PLAYER
+    ===================================================== */
 
     function switchPlayer() {
 
@@ -541,15 +414,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? "O"
                 : "X";
 
+        if (statusText) {
 
-        statusText.textContent =
-            `Player ${currentPlayer}'s Turn`;
+            statusText.textContent =
+                `Player ${currentPlayer}'s Turn`;
+        }
     }
 
-
-    // ========================================================
-    // CHECK WINNER
-    // ========================================================
+    /* =====================================================
+       CHECK WINNER
+    ===================================================== */
 
     function checkWinner() {
 
@@ -561,64 +435,55 @@ document.addEventListener("DOMContentLoaded", () => {
             const [a, b, c] =
                 combination;
 
-
             if (
                 board[a] !== "" &&
                 board[a] === board[b] &&
-                board[b] === board[c]
+                board[a] === board[c]
             ) {
 
                 return combination;
             }
         }
 
-
         return null;
     }
 
-
-    // ========================================================
-    // CHECK DRAW
-    // ========================================================
+    /* =====================================================
+       CHECK DRAW
+    ===================================================== */
 
     function checkDraw() {
 
-        // There are exactly 9
-        // positions in board.
-
-        return board.every(
-            (value) =>
-                value !== ""
-        );
+        return board
+            .slice(0, 9)
+            .every(
+                value => value !== ""
+            );
     }
 
-
-    // ========================================================
-    // CHECK GAME RESULT
-    // ========================================================
+    /* =====================================================
+       CHECK GAME RESULT
+    ===================================================== */
 
     function checkGameResult() {
 
-        const combination =
+        const winningCombination =
             checkWinner();
 
-
-        if (combination) {
+        if (winningCombination) {
 
             return {
-
                 type: "win",
 
                 combination:
-                    combination,
+                    winningCombination,
 
                 player:
                     board[
-                        combination[0]
+                        winningCombination[0]
                     ]
             };
         }
-
 
         if (checkDraw()) {
 
@@ -627,110 +492,125 @@ document.addEventListener("DOMContentLoaded", () => {
             };
         }
 
-
         return null;
     }
 
-
-    // ========================================================
-    // FINISH GAME
-    // ========================================================
+    /* =====================================================
+       FINISH GAME
+    ===================================================== */
 
     function finishGame(result) {
 
         gameOver = true;
 
+        /* WIN */
 
-        if (
-            result.type === "win"
-        ) {
+        if (result.type === "win") {
 
             highlightWinner(
                 result.combination
             );
 
-
-            if (
-                result.player === "X"
-            ) {
+            if (result.player === "X") {
 
                 xScore++;
 
-
-                xScoreText.textContent =
-                    xScore;
+                if (xScoreText) {
+                    xScoreText.textContent =
+                        xScore;
+                }
 
             } else {
 
                 oScore++;
 
-
-                oScoreText.textContent =
-                    oScore;
+                if (oScoreText) {
+                    oScoreText.textContent =
+                        oScore;
+                }
             }
 
+            if (statusText) {
 
-            statusText.textContent =
-                `🌟 Player ${result.player} Wins!`;
-
+                statusText.textContent =
+                    `🌌 Cosmic Victory! Player ${result.player} Wins!`;
+            }
 
             playSound(winSound);
 
-
             celebrateGalaxy();
-
 
             return;
         }
 
+        /* DRAW */
 
-        if (
-            result.type === "draw"
-        ) {
+        if (result.type === "draw") {
 
             drawScore++;
 
+            if (drawScoreText) {
 
-            drawScoreText.textContent =
-                drawScore;
+                drawScoreText.textContent =
+                    drawScore;
+            }
 
+            if (statusText) {
 
-            statusText.textContent =
-                "✨ The Galaxy Ends in a Draw!";
-
+                statusText.textContent =
+                    "✨ The Galaxy Ends in a Draw!";
+            }
 
             playSound(drawSound);
         }
     }
 
+    /* =====================================================
+       HIGHLIGHT WINNER
+    ===================================================== */
 
-    // ========================================================
-    // HIGHLIGHT WINNER
-    // ========================================================
+    function highlightWinner(combination) {
 
-    function highlightWinner(
-        combination
-    ) {
+        combination.forEach(index => {
 
-        combination.forEach(
-            (index) => {
+            const cell =
+                document.querySelector(
+                    `.cell[data-index="${index}"]`
+                );
 
-                cells[index]
-                    .classList.add(
-                        "winner"
-                    );
+            if (cell) {
+
+                cell.classList.add(
+                    "winner"
+                );
+            }
+        });
+    }
+
+    /* =====================================================
+       RESTART GAME
+    ===================================================== */
+
+    if (restartBtn) {
+
+        restartBtn.addEventListener(
+            "click",
+            () => {
+
+                playSound(
+                    restartSound
+                );
+
+                resetBoard();
             }
         );
     }
 
-
-    // ========================================================
-    // RESET BOARD
-    // ========================================================
+    /* =====================================================
+       RESET BOARD
+    ===================================================== */
 
     function resetBoard() {
-
-        // EXACTLY 9 empty positions.
 
         board = [
             "",
@@ -744,53 +624,31 @@ document.addEventListener("DOMContentLoaded", () => {
             ""
         ];
 
-
         currentPlayer = "X";
 
         gameOver = false;
 
+        cells.forEach(cell => {
 
-        cells.forEach(
-            (cell) => {
+            cell.textContent = "";
 
-                cell.textContent = "";
+            cell.classList.remove(
+                "x",
+                "o",
+                "winner"
+            );
+        });
 
+        if (statusText) {
 
-                cell.classList.remove(
-                    "x",
-                    "o",
-                    "winner"
-                );
-            }
-        );
-
-
-        statusText.textContent =
-            "Player X's Turn";
+            statusText.textContent =
+                "Player X's Turn";
+        }
     }
 
-
-    // ========================================================
-    // RESTART
-    // ========================================================
-
-    restartBtn.addEventListener(
-        "click",
-        () => {
-
-            playSound(
-                restartSound
-            );
-
-
-            resetBoard();
-        }
-    );
-
-
-    // ========================================================
-    // COMPUTER MOVE
-    // ========================================================
+    /* =====================================================
+       COMPUTER AI
+    ===================================================== */
 
     function computerMove() {
 
@@ -798,30 +656,26 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-
-        if (
-            currentPlayer !== "O"
-        ) {
+        if (currentPlayer !== "O") {
             return;
         }
 
+        let move = -1;
 
-        let move =
+        /* 1. Try to win */
+
+        move =
             findWinningMove("O");
 
+        /* 2. Block X */
 
-        // Block X.
-
-        if (
-            move === -1
-        ) {
+        if (move === -1) {
 
             move =
                 findWinningMove("X");
         }
 
-
-        // Center.
+        /* 3. Center */
 
         if (
             move === -1 &&
@@ -831,12 +685,9 @@ document.addEventListener("DOMContentLoaded", () => {
             move = 4;
         }
 
+        /* 4. Corners */
 
-        // Corner.
-
-        if (
-            move === -1
-        ) {
+        if (move === -1) {
 
             const corners = [
                 0,
@@ -845,17 +696,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 8
             ];
 
-
             const availableCorners =
                 corners.filter(
-                    (index) =>
+                    index =>
                         board[index] === ""
                 );
 
-
             if (
-                availableCorners.length
-                > 0
+                availableCorners.length > 0
             ) {
 
                 move =
@@ -868,31 +716,23 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+        /* 5. Any remaining cell */
 
-        // Any remaining cell.
-
-        if (
-            move === -1
-        ) {
+        if (move === -1) {
 
             const available =
                 board
+                    .slice(0, 9)
                     .map(
-                        (
-                            value,
-                            index
-                        ) => {
-
-                            return value === ""
+                        (value, index) =>
+                            value === ""
                                 ? index
-                                : -1;
-                        }
+                                : -1
                     )
                     .filter(
-                        (index) =>
+                        index =>
                             index !== -1
                     );
-
 
             if (
                 available.length > 0
@@ -908,20 +748,15 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-
-        if (
-            move !== -1
-        ) {
+        if (move !== -1) {
 
             makeMove(
                 move,
                 "O"
             );
 
-
             const result =
                 checkGameResult();
-
 
             if (result) {
 
@@ -930,19 +765,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-
             switchPlayer();
         }
     }
 
+    /* =====================================================
+       FIND WINNING MOVE
+    ===================================================== */
 
-    // ========================================================
-    // FIND WINNING MOVE
-    // ========================================================
-
-    function findWinningMove(
-        player
-    ) {
+    function findWinningMove(player) {
 
         for (
             const combination
@@ -952,74 +783,60 @@ document.addEventListener("DOMContentLoaded", () => {
             const [a, b, c] =
                 combination;
 
-
             const values = [
                 board[a],
                 board[b],
                 board[c]
             ];
 
-
             const playerCount =
                 values.filter(
-                    (value) =>
+                    value =>
                         value === player
                 ).length;
 
-
             const emptyCount =
                 values.filter(
-                    (value) =>
+                    value =>
                         value === ""
                 ).length;
-
 
             if (
                 playerCount === 2 &&
                 emptyCount === 1
             ) {
 
-                if (
-                    board[a] === ""
-                ) {
+                if (board[a] === "") {
                     return a;
                 }
 
-
-                if (
-                    board[b] === ""
-                ) {
+                if (board[b] === "") {
                     return b;
                 }
 
-
-                if (
-                    board[c] === ""
-                ) {
+                if (board[c] === "") {
                     return c;
                 }
             }
         }
 
-
         return -1;
     }
 
-
-    // ========================================================
-    // GALAXY STARS
-    // ========================================================
+    /* =====================================================
+       GALAXY BACKGROUND
+    ===================================================== */
 
     const starsContainer =
-        document.getElementById(
-            "stars"
-        );
-
+        document.getElementById("stars");
 
     function createStars() {
 
-        starsContainer.innerHTML = "";
+        if (!starsContainer) {
+            return;
+        }
 
+        starsContainer.innerHTML = "";
 
         for (
             let i = 0;
@@ -1032,11 +849,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     "div"
                 );
 
-
             star.classList.add(
                 "star"
             );
-
 
             if (
                 Math.random() > 0.85
@@ -1047,22 +862,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             }
 
-
             star.style.left =
                 `${Math.random() * 100}%`;
-
 
             star.style.top =
                 `${Math.random() * 100}%`;
 
-
-            star.style.animationDelay =
-                `${Math.random() * 5}s`;
-
-
             star.style.animationDuration =
                 `${2 + Math.random() * 4}s`;
 
+            star.style.animationDelay =
+                `${Math.random() * 5}s`;
 
             starsContainer.appendChild(
                 star
@@ -1070,42 +880,33 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-
-    // ========================================================
-    // SHOOTING STAR
-    // ========================================================
+    /* =====================================================
+       SHOOTING STAR
+    ===================================================== */
 
     function createShootingStar() {
 
-        if (
-            !effectsEnabled
-        ) {
+        if (!effectsEnabled) {
             return;
         }
-
 
         const star =
             document.createElement(
                 "div"
             );
 
-
         star.className =
             "shooting-star";
-
 
         star.style.top =
             `${Math.random() * 35}%`;
 
-
         star.style.left =
             `${70 + Math.random() * 30}%`;
-
 
         document.body.appendChild(
             star
         );
-
 
         setTimeout(
             () => {
@@ -1115,19 +916,15 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-
-    // ========================================================
-    // GALAXY CELEBRATION
-    // ========================================================
+    /* =====================================================
+       GALAXY CELEBRATION
+    ===================================================== */
 
     function celebrateGalaxy() {
 
-        if (
-            !effectsEnabled
-        ) {
+        if (!effectsEnabled) {
             return;
         }
-
 
         for (
             let i = 0;
@@ -1138,30 +935,44 @@ document.addEventListener("DOMContentLoaded", () => {
             setTimeout(
                 () => {
 
-                    createShootingStar();
+                    if (effectsEnabled) {
+
+                        createShootingStar();
+                    }
 
                 },
-                i * 220
+                i * 250
             );
         }
     }
 
+    /* =====================================================
+       INITIAL STATE
+    ===================================================== */
 
-    // ========================================================
-    // INITIALIZE
-    // ========================================================
+    if (gameScreen) {
+        gameScreen.style.display = "none";
+    }
+
+    if (settingsScreen) {
+        settingsScreen.style.display = "none";
+    }
+
+    if (menuScreen) {
+        menuScreen.style.display = "flex";
+    }
 
     createStars();
 
     updateSettingsButtons();
 
-    showScreen(
-        menuScreen
-    );
-
+    window.scrollTo({
+        top: 0,
+        behavior: "instant"
+    });
 
     console.log(
-        "🌌 OX Ultimate — CLEAN 9-CELL BUILD loaded successfully!"
+        "🌌 OX Ultimate — 9 CELL FIX BUILD loaded!"
     );
 
 });
